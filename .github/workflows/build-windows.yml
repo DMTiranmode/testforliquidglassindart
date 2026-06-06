@@ -25,8 +25,12 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Setup MSBuild (fixes Visual Studio detection)
+      - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
+
+      - name: Patch CMake to use Visual Studio 2022
+        run: |
+          (Get-Content windows/CMakeLists.txt) -replace 'Visual Studio 16 2019', 'Visual Studio 17 2022' | Set-Content windows/CMakeLists.txt
 
       - name: Build Windows release
         run: flutter build windows --release
