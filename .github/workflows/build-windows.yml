@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Setup MSBuild (fixes Visual Studio detection)
+        uses: microsoft/setup-msbuild@v2
+
       - name: Build Windows release
         run: flutter build windows --release
 
